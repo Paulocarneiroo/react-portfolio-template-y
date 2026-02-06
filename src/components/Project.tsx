@@ -3,6 +3,7 @@ import mock02 from '../assets/images/ipbapp.png';
 import mock06 from '../assets/images/learn.png';
 import mock07 from '../assets/images/etl.png';
 import mock08 from '../assets/images/smartCVA.png';
+import mock09 from '../assets/images/agenda.png';
 
 import mock10 from '../assets/images/DSC.png';
 import '../assets/styles/Project.scss';
@@ -18,9 +19,14 @@ function Project() {
                 <p>DSCommerce é uma aplicação Full Stack de e-commerce desenvolvida com Spring Boot e React. O projeto simula uma loja virtual, com navegação, layout responsivo e consumo de dados dinâmicos do backend, aplicando boas práticas de desenvolvimento web.</p>
             </div>
             <div className="project">
-                <a href="https://github.com/Paulocarneiroo/SmartCV-Analyzer-Frontend" target="_blank" rel="noreferrer"><img src={mock08} className="zoom" alt="thumbnail" width="100%"/></a>
-                <a href="https://github.com/Paulocarneiroo/SmartCV-Analyzer-Frontend" target="_blank" rel="noreferrer"><h2>SmartCV Analyzer</h2></a>
+                <a href="https://github.com/Paulocarneiroo/Projeto-Agenda/tree/master" target="_blank" rel="noreferrer"><img src={mock08} className="zoom" alt="thumbnail" width="100%"/></a>
+                <a href="https://github.com/Paulocarneiroo/Projeto-Agenda/tree/master" target="_blank" rel="noreferrer"><h2>SmartCV Analyzer</h2></a>
                 <p>Aplicação web para análise inteligente de currículos, que compara o perfil do candidato com os requisitos de uma vaga. A ferramenta realiza o upload de currículos em PDF e retorna um score de compatibilidade, além de pontos fortes e pontos de melhoria. O projeto foi desenvolvido com FastAPI no backend e Flutter Web no frontend.</p>
+            </div>
+            <div className="project">
+                <a href="https://github.com/Paulocarneiroo/Data-Pipeline" target="_blank" rel="noreferrer"><img src={mock09} className="zoom" alt="thumbnail" width="100%"/></a>
+                <a href="https://github.com/Paulocarneiroo/Data-Pipeline" target="_blank" rel="noreferrer"><h2>Projeto Agenda de Contatos</h2></a>
+                <p>Projeto de CRUD de Agenda de contatos desenvolvido para fins de estudo. O CRUD permite adicionar, remover, editar e listar contatos, além de poder criar e logar em uma conta. O projeto utiliza MongoDB como base de dados rodando em Docker.</p>
             </div>
             <div className="project">
                 <a href="https://github.com/Paulocarneiroo/Data-Pipeline" target="_blank" rel="noreferrer"><img src={mock07} className="zoom" alt="thumbnail" width="100%"/></a>
