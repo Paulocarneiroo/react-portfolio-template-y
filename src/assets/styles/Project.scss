@@ -4,6 +4,13 @@
     padding: 5% 10%;
     text-align: left;
 }
+
+.projects-container .projects-subtitle {
+    margin: 0 0 2rem;
+    max-width: 720px;
+    line-height: 1.5;
+    opacity: 0.88;
+}
   
 .projects-container .projects-grid {
     display: grid;
@@ -20,6 +27,31 @@
     transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;
 }
   
+.project-cover-link {
+    display: block;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.project-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+}
+
+.project-cover--rota {
+    object-position: center 18%;
+}
+
+.project-cover--ipb {
+    object-fit: contain;
+    object-position: center;
+    background-color: #f4f4f4;
+}
+
 .zoom {
     border-radius: 5px;
     transition: transform .2s;

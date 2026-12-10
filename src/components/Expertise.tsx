@@ -1,7 +1,7 @@
 import React from "react";
 import '@fortawesome/free-regular-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faDocker, faReact, faJava} from '@fortawesome/free-brands-svg-icons';
+import { faDocker, faReact, faNodeJs} from '@fortawesome/free-brands-svg-icons';
 import Chip from '@mui/material/Chip';
 import '../assets/styles/Expertise.scss';
 
@@ -9,7 +9,10 @@ const WEB_STACK = [
     "Spring Boot",
     "React",
     "Java",
+    "NodeJS",
+    "JavaScript",
     "TypeScript",
+    "Fastify",
     "PostgreSQL",
     "SQL",
     "Postman",
@@ -22,12 +25,16 @@ const DEVOPS_STACK = [
     "Docker",
     "AWS",
     "Linux",
-    "Pandas",
 ];
 
 const MOBILE_STACK = [
     "React Native",
-    "Flutter",
+    "Expo",
+    "TypeScript",
+    "JavaScript",
+    "React Navigation",
+    "Android Studio",
+    "Metro Bundler",
 ];
 
 function Expertise(){
@@ -37,7 +44,7 @@ function Expertise(){
             <h1>Competências</h1>
             <div className="skills-grid">
                 <div className="skill">
-                    <FontAwesomeIcon icon={faJava} size="3x"/>
+                    <FontAwesomeIcon icon={faNodeJs} size="3x"/>
                     <h3>Full Stack Web Development</h3>
                     <p>Desenvolvi uma variedade de aplicações web do zero utilizando tecnologias modernas como Spring Boot e React. Possuo forte domínio do ciclo de vida de desenvolvimento de software (SDLC).</p>
                     <div className="flex-chips">
@@ -63,7 +70,7 @@ function Expertise(){
                 <div className="skill">
                     <FontAwesomeIcon icon={faReact} size="3x"/>
                     <h3>Mobile Development</h3>
-                    <p>Mantenho meus projetos alinhados às tendências do mercado ao integrar aplicações mobile. Possuo experiência profissional no desenvolvimento de aplicações mobile de nível corporativo, voltadas para apoiar decisões inteligentes e orientadas por dados.</p>
+                    <p>Desenvolvo aplicações mobile com React Native, cobrindo o ciclo completo: prototipação da interface, componentização, navegação entre telas, consumo de APIs, persistência local, testes e geração de builds para Android.</p>
                     <div className="flex-chips">
                         <span className="chip-title">Tech stack:</span>
                         {MOBILE_STACK.map((label, index) => (
