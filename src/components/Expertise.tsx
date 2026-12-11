@@ -2,6 +2,7 @@ import React from "react";
 import '@fortawesome/free-regular-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faDocker, faReact, faNodeJs} from '@fortawesome/free-brands-svg-icons';
+import { faBrain } from '@fortawesome/free-solid-svg-icons';
 import Chip from '@mui/material/Chip';
 import '../assets/styles/Expertise.scss';
 
@@ -10,14 +11,10 @@ const WEB_STACK = [
     "React",
     "Java",
     "NodeJS",
-    "JavaScript",
     "TypeScript",
     "Fastify",
     "PostgreSQL",
     "SQL",
-    "Postman",
-    "FastAPI",
-    "Python",
 ];
 
 const DEVOPS_STACK = [
@@ -25,16 +22,27 @@ const DEVOPS_STACK = [
     "Docker",
     "AWS",
     "Linux",
+    "Railway",
+    "Vercel",
+    "Netlify",
 ];
 
 const MOBILE_STACK = [
     "React Native",
     "Expo",
-    "TypeScript",
     "JavaScript",
-    "React Navigation",
-    "Android Studio",
-    "Metro Bundler",
+    "Google Play Console",
+    "Apple Store Connect",
+];
+
+const AI_STACK = [
+    "RAG",
+    "LLMs",
+    "Prompt Engineering",
+    "NLP",
+    "APIs de IA",
+    "OpenAI",
+    "Grok bot",
 ];
 
 function Expertise(){
@@ -74,6 +82,18 @@ function Expertise(){
                     <div className="flex-chips">
                         <span className="chip-title">Tech stack:</span>
                         {MOBILE_STACK.map((label, index) => (
+                            <Chip key={index} className='chip' label={label} />
+                        ))}
+                    </div>
+                </div>
+
+                <div className="skill">
+                    <FontAwesomeIcon icon={faBrain} size="3x"/>
+                    <h3>Artificial Intelligence</h3>
+                    <p>Aplico Inteligência Artificial em produtos reais, como assistentes conversacionais. Integro modelos de linguagem, processamento de linguagem natural e APIs de IA para transformar dados em respostas úteis e automatizar tarefas.</p>
+                    <div className="flex-chips">
+                        <span className="chip-title">Tech stack:</span>
+                        {AI_STACK.map((label, index) => (
                             <Chip key={index} className='chip' label={label} />
                         ))}
                     </div>

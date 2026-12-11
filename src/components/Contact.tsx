@@ -1,52 +1,70 @@
-import React, { useRef, useState } from 'react';
+import React, { FormEvent, useState } from 'react';
 import '../assets/styles/Contact.scss';
-// import emailjs from '@emailjs/browser';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SendIcon from '@mui/icons-material/Send';
 import TextField from '@mui/material/TextField';
 
-function Contact() {
+const DESTINATION_EMAIL = 'contatodevpaulo073@gmail.com';
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function buildMailto(name: string, email: string, message: string) {
+  const subject = encodeURIComponent(`Mensagem do portfólio — ${name}`);
+  const body = encodeURIComponent(
+    `Olá, meu nome é ${name}.\nMeu email: ${email}\n\n${message}`
+  );
+  return `mailto:${DESTINATION_EMAIL}?subject=${subject}&body=${body}`;
+}
+
+function Contact() {
   const [name, setName] = useState<string>('');
   const [email, setEmail] = useState<string>('');
   const [message, setMessage] = useState<string>('');
 
-  const [nameError, setNameError] = useState<boolean>(false);
-  const [emailError, setEmailError] = useState<boolean>(false);
-  const [messageError, setMessageError] = useState<boolean>(false);
+  const [nameError, setNameError] = useState<string>('');
+  const [emailError, setEmailError] = useState<string>('');
+  const [messageError, setMessageError] = useState<string>('');
+  const [statusMessage, setStatusMessage] = useState<string>('');
+  const [mailtoHref, setMailtoHref] = useState<string>('');
 
-  const form = useRef();
+  const validate = () => {
+    const nextNameError = name.trim() === '' ? 'Por favor, insira seu nome' : '';
+    const nextEmailError =
+      email.trim() === ''
+        ? 'Por favor, insira seu email'
+        : !EMAIL_PATTERN.test(email.trim())
+          ? 'Por favor, insira um email válido'
+          : '';
+    const nextMessageError = message.trim() === '' ? 'Por favor, escreva sua mensagem' : '';
 
-  const sendEmail = (e: any) => {
+    setNameError(nextNameError);
+    setEmailError(nextEmailError);
+    setMessageError(nextMessageError);
+
+    return nextNameError === '' && nextEmailError === '' && nextMessageError === '';
+  };
+
+  const sendEmail = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setStatusMessage('');
+    setMailtoHref('');
 
-    setNameError(name === '');
-    setEmailError(email === '');
-    setMessageError(message === '');
+    if (!validate()) {
+      return;
+    }
 
-    /* Uncomment below if you want to enable the emailJS */
+    const href = buildMailto(name.trim(), email.trim(), message.trim());
+    const link = document.createElement('a');
+    link.href = href;
+    link.rel = 'noopener';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
 
-    // if (name !== '' && email !== '' && message !== '') {
-    //   var templateParams = {
-    //     name: name,
-    //     email: email,
-    //     message: message
-    //   };
-
-    //   console.log(templateParams);
-    //   emailjs.send('service_id', 'template_id', templateParams, 'api_key').then(
-    //     (response) => {
-    //       console.log('SUCCESS!', response.status, response.text);
-    //     },
-    //     (error) => {
-    //       console.log('FAILED...', error);
-    //     },
-    //   );
-    //   setName('');
-    //   setEmail('');
-    //   setMessage('');
-    // }
+    setMailtoHref(href);
+    setStatusMessage(
+      'Seu aplicativo de email foi aberto com a mensagem pronta para envio a partir do seu endereço.'
+    );
   };
 
   return (
@@ -56,41 +74,58 @@ function Contact() {
           <h1>Vamos conversar?</h1>
           <p>Tem um projeto esperando para sair do papel? Vamos colaborar e torná-lo realidade!</p>
           <Box
-            ref={form}
             component="form"
             noValidate
             autoComplete="off"
-            className='contact-form'
+            className="contact-form"
+            onSubmit={sendEmail}
           >
-            <div className='form-flex'>
+            <div className="form-flex">
               <TextField
                 required
-                id="outlined-required"
+                id="contact-name"
+                name="name"
                 label="Seu Nome"
                 placeholder="Qual seu nome?"
                 value={name}
                 onChange={(e) => {
                   setName(e.target.value);
+                  if (nameError) {
+                    setNameError(e.target.value.trim() === '' ? 'Por favor, insira seu nome' : '');
+                  }
                 }}
-                error={nameError}
-                helperText={nameError ? "Por favor, insira seu nome" : ""}
+                error={nameError !== ''}
+                helperText={nameError}
               />
               <TextField
                 required
-                id="outlined-required"
-                label="Email / Phone"
-                placeholder="How can I reach you?"
+                id="contact-email"
+                name="email"
+                type="email"
+                label="Seu email"
+                placeholder="Como posso te responder?"
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
+                  if (emailError) {
+                    const value = e.target.value.trim();
+                    setEmailError(
+                      value === ''
+                        ? 'Por favor, insira seu email'
+                        : !EMAIL_PATTERN.test(value)
+                          ? 'Por favor, insira um email válido'
+                          : ''
+                    );
+                  }
                 }}
-                error={emailError}
-                helperText={emailError ? "Por favor, insira seu nome ou número de celular" : ""}
+                error={emailError !== ''}
+                helperText={emailError}
               />
             </div>
             <TextField
               required
-              id="outlined-multiline-static"
+              id="contact-message"
+              name="message"
               label="Mensagem"
               placeholder="Envie-me quaisquer dúvidas ou perguntas."
               multiline
@@ -99,11 +134,22 @@ function Contact() {
               value={message}
               onChange={(e) => {
                 setMessage(e.target.value);
+                if (messageError) {
+                  setMessageError(e.target.value.trim() === '' ? 'Por favor, escreva sua mensagem' : '');
+                }
               }}
-              error={messageError}
-              helperText={messageError ? "Por favor, insira seu nome" : ""}
+              error={messageError !== ''}
+              helperText={messageError}
             />
-            <Button variant="contained" endIcon={<SendIcon />} onClick={sendEmail}>
+            {statusMessage !== '' && (
+              <p className="form-status" role="status">
+                {statusMessage}{' '}
+                {mailtoHref !== '' && (
+                  <a href={mailtoHref}>Clique aqui para abrir o email novamente.</a>
+                )}
+              </p>
+            )}
+            <Button type="submit" variant="contained" endIcon={<SendIcon />}>
               Enviar
             </Button>
           </Box>

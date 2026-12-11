@@ -12,8 +12,8 @@ function Project() {
     return(
     <>
     <div className="projects-container" id="projects">
-        <h1>Projetos reais que desenvolvi</h1>
-        <p className="projects-subtitle">Fui o desenvolvedor principal responsável pelo desenvolvimento destes aplicativos de sucesso.</p>
+        <h1>Projetos reais que já desenvolvi</h1>
+        <p className="projects-subtitle">Fui o desenvolvedor principal responsável pelo desenvolvimento destes produtos em uso no mercado.</p>
         <div className="projects-grid">
             <div className="project">
                 <a className="project-cover-link" href="https://www.ucontainer.com.br/index.html" target="_blank" rel="noreferrer"><img src={ucontainerCover} className="zoom project-cover" alt="Capa do UContainer" width="100%"/></a>

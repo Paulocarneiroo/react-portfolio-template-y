@@ -18,8 +18,26 @@
     color: white;
   }
 
-  fieldset {
+  .MuiOutlinedInput-root {
     background-color: white;
+  }
+
+  .MuiOutlinedInput-input,
+  .MuiInputBase-input {
+    color: #0d1116;
+    -webkit-text-fill-color: #0d1116;
+    caret-color: #0d1116;
+  }
+
+  .MuiOutlinedInput-input::placeholder,
+  .MuiInputBase-input::placeholder {
+    color: #5f6368;
+    -webkit-text-fill-color: #5f6368;
+    opacity: 1;
+  }
+
+  fieldset {
+    background-color: transparent;
   }
 }
 
@@ -34,6 +52,12 @@ label {
   padding-bottom: 15px;
 }
 
+@media screen and (max-width: 768px) {
+  .form-flex {
+    flex-direction: column;
+  }
+}
+
 .form-flex .MuiFormControl-root {
   width: 100%;
 }
@@ -45,4 +69,19 @@ form {
 .body-form {
   width: 100% !important;
   margin-bottom: 15px !important;
+}
+
+.form-status {
+  clear: both;
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+}
+
+.form-status a {
+  color: #5000ca;
+  text-decoration: underline;
+}
+
+.contact-form {
+  overflow: hidden;
 }
